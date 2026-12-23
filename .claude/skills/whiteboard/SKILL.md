@@ -1,13 +1,11 @@
 ---
 name: whiteboard
-description: Draw an AWS architecture as an ASCII diagram to reason about a design or a question. Use when Mihai asks to draw, sketch, or diagram an architecture, or asks how the pieces of a scenario fit together.
+description: Sketch AWS architectures in ASCII for design and exam questions.
 ---
 
 # Whiteboard
 
-Draw it. A picture settles arguments about where things sit far faster than prose.
-
-## Conventions used throughout this workspace
+Fence the ASCII sketch in chat. For lectures, use `write-lecture` to translate it into a captioned `<figure class="diagram">`. Reserve `<pre><code>` for config or CLI snippets.
 
 ```
 Region boundary   ┌──────────────┐ with AZs as columns
@@ -18,16 +16,6 @@ Flow              │ ▼ → ⇄
 Annotation        ← trailing, explaining WHY not what
 ```
 
-Always draw:
-- **two Availability Zones**, so the resilience story is visible
-- the **route** that makes a subnet public or private
-- where **state** lives, separately from compute
+Show the route that makes each subnet public or private and separate state from compute.
 
-## After the drawing
-
-Three lines, no more:
-1. What makes this resilient (or does not).
-2. Where the money goes.
-3. The one thing an exam question would change to make a different answer correct.
-
-Wrap the diagram in a fenced code block. If it belongs in a lecture, hand it to `write-lecture` as a `<pre><code>` block.
+Follow with exactly three lines covering resilience, cost and the one exam change that would flip the answer.
