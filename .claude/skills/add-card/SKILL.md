@@ -1,31 +1,22 @@
 ---
 name: add-card
-description: Add flashcards to content/flashcards.json for the spaced-repetition deck. Use when Mihai asks to add cards, turn a concept or a mistake into a flashcard, or make something memorable.
+description: Turn concepts and mistakes into spaced-repetition cards in content/flashcards.json.
 ---
 
 # Add card
 
-Appends to `content/flashcards.json`, which drives the app's Cards page.
-
-## Schema
+Append one fact per card. Avoid yes/no prompts. Aim for ten-second recall and put the decision cue in `note`.
 
 ```json
 {
   "id": "f151",
   "domain": "secure | resilient | perf | cost",
   "lecture": "<id from content/curriculum.json>",
-  "front": "The prompt — a question or a bare comparison.",
+  "front": "Question or comparison.",
   "back": "The answer. Terse. Use CAPS for the one word that decides it.",
   "note": "Optional: the exam cue or the trap. Rendered as a highlighted footnote."
 }
 ```
-
-## Quality bar
-
-- **One fact per card.** If the back has two unrelated ideas, it is two cards.
-- Fronts that work: `"Multi-AZ vs read replica"`, `"Lambda's hard limits"`, `"When is Spot the answer?"`. Fronts that don't: anything answerable with yes or no.
-- Backs should be recallable in about ten seconds. Long backs mean the card is too big.
-- Put the *decision cue* in `note` — that is the part that earns the mark.
 
 ## After writing
 
